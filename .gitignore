@@ -1,0 +1,12 @@
+*.exe
+*.o
+*.obj
+*.dll
+data/*.db
+data/*.db-shm
+data/*.db-wal
+build/
+bin/
+dist/
+.vscode/
+.idea/
