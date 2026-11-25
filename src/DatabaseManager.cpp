@@ -369,6 +369,61 @@ bool DatabaseManager::updateExercise(
     return success;
 }
 
+
+// ==========================================
+// UPDATE EXERCISE MEDIA
+// ==========================================
+
+bool DatabaseManager::updateMedia(
+    int mediaId,
+    int exerciseId,
+    const std::string& platform,
+    const std::string& mediaType,
+    const std::string& url,
+    const std::string& description
+) {
+    const char* sql =
+        "UPDATE ExerciseMedia SET "
+        "platform = ?, "
+        "media_type = ?, "
+        "url = ?, "
+        "description = ? "
+        "WHERE media_id = ? AND exercise_id = ?;";
+
+    sqlite3_stmt* stmt = nullptr;
+
+    if (sqlite3_prepare_v2(database, sql, -1, &stmt, nullptr) != SQLITE_OK) {
+        std::cout << "Update media query failed: "
+                  << sqlite3_errmsg(database) << '\n';
+        return false;
+    }
+
+    sqlite3_bind_text(stmt, 1, platform.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 2, mediaType.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 3, url.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 4, description.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int(stmt, 5, mediaId);
+    sqlite3_bind_int(stmt, 6, exerciseId);
+
+    bool success = sqlite3_step(stmt) == SQLITE_DONE;
+
+    if (success && sqlite3_changes(database) > 0) {
+        std::cout << "Media updated successfully!\n";
+    }
+    else if (success) {
+        std::cout << "Media ID not found for this exercise.\n";
+        success = false;
+    }
+    else {
+        std::cout << "Failed to update media: "
+                  << sqlite3_errmsg(database) << '\n';
+        success = false;
+    }
+
+    sqlite3_finalize(stmt);
+
+    return success;
+}
 // ==========================================
 // DELETE EXERCISE
 // ==========================================

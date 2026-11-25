@@ -25,6 +25,7 @@ void showMenu() {
     cout << "6. Add Exercise Media\n";
     cout << "7. View Exercise Media\n";
     cout << "8. Delete Exercise Media\n";
+    cout << "9. Edit Exercise Media\n";
     cout << "------------------------------------\n";
     cout << "0. Exit\n";
     cout << "====================================\n";
@@ -216,63 +217,59 @@ int main() {
             }
 
             // ADD EXERCISE MEDIA
-            
-case 6: {
-    int exerciseId;
-    string platform, mediaType, url, description;
+            case 6: {
+                int exerciseId;
+                string platform, mediaType, url, description;
 
-    clearInput();
+                clearInput();
 
-    cout << "\n--- ADD EXERCISE MEDIA ---\n";
+                cout << "\n--- ADD EXERCISE MEDIA ---\n";
 
-    // Display available exercises
-    db.viewExercises();
+                db.viewExercises();
 
-    cout << "\nEnter Exercise ID: ";
+                cout << "\nEnter Exercise ID: ";
 
-    if (!(cin >> exerciseId) || exerciseId <= 0) {
-        cout << "Invalid exercise ID.\n";
-        clearInput();
-        break;
-    }
+                if (!(cin >> exerciseId) || exerciseId <= 0) {
+                    cout << "Invalid exercise ID.\n";
+                    clearInput();
+                    break;
+                }
 
-    clearInput();
+                clearInput();
 
-    // Validate exercise ID
-    if (!db.exerciseExists(exerciseId)) {
-        cout << "Exercise ID " << exerciseId
-             << " does not exist. Media was not added.\n";
-        break;
-    }
+                if (!db.exerciseExists(exerciseId)) {
+                    cout << "Exercise ID " << exerciseId
+                         << " does not exist. Media was not added.\n";
+                    break;
+                }
 
-    cout << "Platform (YouTube/Instagram/Facebook/Other): ";
-    getline(cin, platform);
+                cout << "Platform (YouTube/Instagram/Facebook/Other): ";
+                getline(cin, platform);
 
-    cout << "Media Type (Image/Video/Link): ";
-    getline(cin, mediaType);
+                cout << "Media Type (Image/Video/Link): ";
+                getline(cin, mediaType);
 
-    cout << "Media URL: ";
-    getline(cin, url);
+                cout << "Media URL: ";
+                getline(cin, url);
 
-    cout << "Description: ";
-    getline(cin, description);
+                cout << "Description: ";
+                getline(cin, description);
 
-    if (platform.empty() || mediaType.empty() || url.empty()) {
-        cout << "Platform, media type and URL are required.\n";
-        break;
-    }
+                if (platform.empty() || mediaType.empty() || url.empty()) {
+                    cout << "Platform, media type and URL are required.\n";
+                    break;
+                }
 
-    db.addMedia(
-        exerciseId,
-        platform,
-        mediaType,
-        url,
-        description
-    );
+                db.addMedia(
+                    exerciseId,
+                    platform,
+                    mediaType,
+                    url,
+                    description
+                );
 
-    break;
-}
-
+                break;
+            }
 
             // VIEW EXERCISE MEDIA
             case 7: {
@@ -288,6 +285,11 @@ case 6: {
                 }
 
                 clearInput();
+
+                if (!db.exerciseExists(exerciseId)) {
+                    cout << "Exercise ID does not exist.\n";
+                    break;
+                }
 
                 db.viewMedia(exerciseId);
                 break;
@@ -309,6 +311,73 @@ case 6: {
                 clearInput();
 
                 db.deleteMedia(mediaId);
+                break;
+            }
+
+            // EDIT EXERCISE MEDIA
+            case 9: {
+                int exerciseId, mediaId;
+                string platform, mediaType, url, description;
+
+                clearInput();
+
+                cout << "\n--- EDIT EXERCISE MEDIA ---\n";
+
+                db.viewExercises();
+
+                cout << "\nEnter Exercise ID: ";
+
+                if (!(cin >> exerciseId) || exerciseId <= 0) {
+                    cout << "Invalid exercise ID.\n";
+                    clearInput();
+                    break;
+                }
+
+                clearInput();
+
+                if (!db.exerciseExists(exerciseId)) {
+                    cout << "Exercise ID does not exist.\n";
+                    break;
+                }
+
+                db.viewMedia(exerciseId);
+
+                cout << "\nEnter Media ID to edit: ";
+
+                if (!(cin >> mediaId) || mediaId <= 0) {
+                    cout << "Invalid media ID.\n";
+                    clearInput();
+                    break;
+                }
+
+                clearInput();
+
+                cout << "New Platform: ";
+                getline(cin, platform);
+
+                cout << "New Media Type (Image/Video/Link): ";
+                getline(cin, mediaType);
+
+                cout << "New Media URL: ";
+                getline(cin, url);
+
+                cout << "New Description: ";
+                getline(cin, description);
+
+                if (platform.empty() || mediaType.empty() || url.empty()) {
+                    cout << "Platform, media type and URL are required.\n";
+                    break;
+                }
+
+                db.updateMedia(
+                    mediaId,
+                    exerciseId,
+                    platform,
+                    mediaType,
+                    url,
+                    description
+                );
+
                 break;
             }
 
