@@ -1,0 +1,10 @@
+{
+  "name": "DarkAngel Gym Manager",
+  "short_name": "DarkAngel",
+  "description": "Track workouts, exercises and training references.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101113",
+  "theme_color": "#101113",
+  "icons": []
+}
